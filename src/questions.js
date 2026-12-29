@@ -6,7 +6,7 @@ export const domains = [
   { id: 3, name: '클라우드 기술 및 서비스', en: 'Cloud Technology & Services', weight: 34, color: 'cyan' },
   { id: 4, name: '결제, 요금 및 지원', en: 'Billing, Pricing & Support', weight: 12, color: 'amber' },
 ]
-export const questions = [
+const baseQuestions = [
  {id:'CC01',domain:1,type:'single',question:'기업이 자체 데이터 센터를 직접 구축하지 않고 AWS 클라우드를 사용하면 얻을 수 있는 대표적인 이점은 무엇인가요?',options:['초기 대규모 자본 지출을 운영 비용으로 전환할 수 있다','모든 서비스의 비용이 항상 무료가 된다','서버 운영과 보안 책임이 전부 AWS로 이전된다','인터넷 연결 없이 모든 AWS 서비스를 사용할 수 있다'],answer:[0],explanation:'클라우드는 필요한 만큼 IT 자원을 사용하고 사용량에 따라 비용을 지불하는 방식입니다. 데이터 센터와 서버를 미리 대량 구매하는 자본 지출(CapEx)을 사용량 기반 운영 지출(OpEx)로 바꿀 수 있습니다.',concept:'온프레미스는 회사가 서버실·장비를 직접 구매하고 운영하는 방식입니다. 클라우드는 이미 구축된 인프라를 빌려 쓰므로 초기 투자와 용량 예측 부담이 줄어듭니다. 다만 사용한 리소스에 대한 요금은 발생합니다.'},
  {id:'CC02',domain:1,type:'single',question:'트래픽이 급증할 때 컴퓨팅 자원을 늘리고, 트래픽이 줄면 다시 줄이는 클라우드의 특성은 무엇인가요?',options:['탄력성(Elasticity)','내구성(Durability)','암호화(Encryption)','거버넌스(Governance)'],answer:[0],explanation:'탄력성은 수요 변화에 맞춰 자원을 빠르게 늘리거나 줄이는 능력입니다. 확장성(Scalability)은 증가하는 부하를 처리하도록 시스템 용량을 확장하는 능력이라는 점도 구분하세요.',concept:'예를 들어 쇼핑몰 할인 행사 때 서버를 늘리고 행사가 끝나면 줄일 수 있습니다. 사용하지 않는 서버를 계속 켜 두지 않아 비용도 절약할 수 있습니다.'},
  {id:'CC03',domain:1,type:'single',question:'AWS Well-Architected Framework에서 불필요한 비용을 피하고 자원을 효율적으로 사용하는 데 초점을 둔 원칙은?',options:['보안(Security)','비용 최적화(Cost Optimization)','운영 우수성(Operational Excellence)','지속 가능성(Sustainability)'],answer:[1],explanation:'비용 최적화 원칙은 비즈니스 가치를 고려해 비용을 통제하고 효율적으로 자원을 사용하도록 돕습니다.',concept:'Well-Architected Framework는 클라우드 워크로드를 좋은 방향으로 설계·운영하기 위한 모범 사례 모음입니다. 6개 핵심 요소는 운영 우수성, 보안, 안정성, 성능 효율성, 비용 최적화, 지속 가능성입니다.'},
@@ -34,3 +34,7 @@ export const questions = [
  {id:'BP03',domain:4,type:'single',question:'AWS 사용 비용이 설정한 예산 임계값을 초과하거나 초과할 것으로 예상될 때 알림을 받으려면?',options:['AWS Budgets','Amazon Route 53','AWS CloudFormation','AWS Shield'],answer:[0],explanation:'AWS Budgets는 비용·사용량·예약 관련 예산을 설정하고 실제 또는 예측 비용이 임계값을 넘으면 알림을 보낼 수 있습니다.',concept:'예산 알림은 비용을 자동으로 반드시 차단한다는 뜻은 아닙니다. 비용을 감시하고 조기에 대응하도록 알려주는 기능입니다.'},
  {id:'BP04',domain:4,type:'single',question:'여러 AWS 계정의 청구서를 하나로 통합하고 조직 전체의 비용을 관리하는 데 활용되는 기능은?',options:['통합 결제(Consolidated Billing)','Amazon CloudFront','AWS WAF','Amazon EBS'],answer:[0],explanation:'AWS Organizations의 통합 결제를 사용하면 여러 계정의 청구를 관리 계정으로 통합할 수 있습니다. 계정 전체 사용량에 따른 요금 혜택을 받을 수도 있습니다.',concept:'계정을 여러 개로 분리하면 환경과 권한을 구분하기 쉽습니다. 통합 결제는 계정을 분리하면서 청구 관리는 한 곳에서 할 수 있게 해 줍니다.'},
 ]
+
+
+import { extraQuestions } from './questions-extra';
+export const questions = [...baseQuestions, ...extraQuestions];
