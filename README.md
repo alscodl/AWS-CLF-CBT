@@ -1,4 +1,7 @@
 # CloudPrep — AWS CLF-C02 CBT
+<img width="930" height="892" alt="image" src="https://github.com/user-attachments/assets/94a2006f-8f59-4e45-9811-9a8729daf7ee" />
+<img width="623" height="732" alt="image" src="https://github.com/user-attachments/assets/ececd827-1e1b-4e88-a114-be1c67c93583" />
+
 
 AWS Certified Cloud Practitioner(CLF-C02) 시험을 준비하기 위한 한국어 학습형 CBT입니다. React + Vite SPA로 구현했으며 풀이 기록은 브라우저 localStorage에 저장됩니다.
 
